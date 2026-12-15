@@ -1,0 +1,4 @@
+interface:
+  display_name: "phpVMS theme development"
+  short_description: "Build and extend phpVMS 8 pilot themes"
+  default_prompt: "Use $phpvms-theme-development to create or extend a phpVMS 8-compatible pilot theme."

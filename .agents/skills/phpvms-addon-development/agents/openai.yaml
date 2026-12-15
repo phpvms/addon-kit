@@ -1,0 +1,4 @@
+interface:
+  display_name: "phpVMS addon development"
+  short_description: "Develop phpVMS 8 modules, themes, admin, and APIs"
+  default_prompt: "Use $phpvms-addon-development to create or extend a phpVMS 8-compatible addon and verify its package."

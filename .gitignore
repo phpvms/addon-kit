@@ -1,0 +1,7 @@
+/.phpunit.cache/
+/build/
+/vendor/
+.DS_Store
+.env
+.env.*
+auth.json

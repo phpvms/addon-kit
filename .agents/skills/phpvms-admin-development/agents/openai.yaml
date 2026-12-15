@@ -1,0 +1,4 @@
+interface:
+  display_name: "phpVMS admin development"
+  short_description: "Build phpVMS 8 addon administration"
+  default_prompt: "Use $phpvms-admin-development to create or extend phpVMS 8-compatible addon administration."

@@ -1,0 +1,18 @@
+{
+  "name": "example/phpvms-hello-world",
+  "description": "Minimal phpVMS 8 addon example.",
+  "type": "phpvms-module",
+  "license": "MIT",
+  "autoload": {
+    "psr-4": {
+      "Example\\HelloWorld\\": "app/"
+    }
+  },
+  "extra": {
+    "laravel": {
+      "providers": [
+        "Example\\HelloWorld\\Providers\\HelloWorldServiceProvider"
+      ]
+    }
+  }
+}

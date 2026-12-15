@@ -1,0 +1,26 @@
+{
+    "name": "phpvms/addon-kit",
+    "description": "A working phpVMS 8 addon reference and starting point.",
+    "type": "phpvms-module",
+    "license": "MIT",
+    "require": {
+        "php": "^8.4.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "Modules\\AddonKit\\": "app/",
+            "PhpVms\\AddonKit\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Modules\\AddonKit\\Providers\\AddonKitServiceProvider"
+            ]
+        }
+    },
+    "scripts": {
+        "test": "php tests/run.php",
+        "build": "php scripts/build-release.php"
+    }
+}

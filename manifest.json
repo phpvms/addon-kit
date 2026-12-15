@@ -1,0 +1,19 @@
+{
+    "$schema": "https://phpvms.net/schema/manifest.schema.v1.json",
+    "schema_version": 1,
+    "name": "phpVMS Addon Kit",
+    "alias": "addon-kit",
+    "registry_id": "phpvms/addon-kit",
+    "version": "1.0.0",
+    "type": "module",
+    "description": "A working phpVMS 8 addon reference and starting point.",
+    "license": "MIT",
+    "readme": "README.md",
+    "requirements": {
+        "php": ">=8.4.1",
+        "phpvms": ">=8.0"
+    },
+    "providers": [
+        "Modules\\AddonKit\\Providers\\AddonKitServiceProvider"
+    ]
+}

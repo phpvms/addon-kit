@@ -1,0 +1,13 @@
+{
+  "$schema": "https://phpvms.net/schema/manifest.schema.v1.json",
+  "schema_version": 1,
+  "name": "Hello World",
+  "alias": "hello-world",
+  "registry_id": "example/hello-world",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Minimal phpVMS 8 addon example.",
+  "providers": [
+    "Example\\HelloWorld\\Providers\\HelloWorldServiceProvider"
+  ]
+}
