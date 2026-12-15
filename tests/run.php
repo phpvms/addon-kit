@@ -173,6 +173,80 @@ function configuredCopy(bool $interactive = false): array
     return ['root' => $root, 'result' => runProcess($command, $root, $input, $interactive)];
 }
 
+/** @return array{root: string, phpvms: string, airside: string} */
+function airsideFixture(): array
+{
+    $root = temporaryDirectory();
+    $phpvms = $root.'/phpvms';
+    $airside = $phpvms.'/modules/phpvms-airside-theme';
+    $files = [
+        'app/Providers/AirsideThemeServiceProvider.php' => <<<'PHP'
+<?php
+namespace Modules\PhpvmsAirsideTheme\Providers;
+use App\Contracts\Addons\AddonServiceProvider;
+class AirsideThemeServiceProvider extends AddonServiceProvider
+{
+    public function boot(): void
+    {
+        Blade::directive('airsideVite', fn (): string => '');
+    }
+}
+PHP,
+        'app/Support/AirsideVite.php'             => "<?php\nreturn 'airside';\n// '/airside/build'\n",
+        'resources/views/partials/head.blade.php' => "@airsideVite(['resources/css/styles.css'])\n",
+        'resources/views/home.blade.php'          => "<h1>Airside</h1>\n",
+        'resources/js/islands/passkeys.ts'        => "import { passkey } from \"@phpvms/passkeys\";\n",
+        'resources/css/styles.css'                => <<<'CSS'
+@import "../../../../vendor/tallstackui/tallstackui/css/v4.css";
+@source "../../../../vendor/tallstackui/tallstackui";
+@source "../../../../resources/views/components/render-hook.blade.php";
+CSS,
+        'vite.config.js' => 'files.filter((file) => file.endsWith(".ts"));'.PHP_EOL,
+    ];
+
+    foreach ($files as $relative => $contents) {
+        $path = $airside.'/'.$relative;
+        is_dir(dirname($path)) || mkdir(dirname($path), 0777, true);
+        file_put_contents($path, $contents);
+    }
+
+    file_put_contents($airside.'/manifest.json', json_encode([
+        'schema_version' => 1,
+        'name'           => 'Airside',
+        'alias'          => 'airside',
+        'registry_id'    => 'phpvms/airside',
+        'version'        => '0.1.0',
+        'type'           => 'theme',
+        'providers'      => ['Modules\\PhpvmsAirsideTheme\\Providers\\AirsideThemeServiceProvider'],
+    ], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES).PHP_EOL);
+    file_put_contents($airside.'/composer.json', json_encode([
+        'name'     => 'phpvms/airside',
+        'autoload' => ['psr-4' => ['Modules\\PhpvmsAirsideTheme\\' => 'app']],
+    ], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES).PHP_EOL);
+    file_put_contents($airside.'/theme.json', json_encode(['name' => 'airside', 'extends' => null, 'kind' => 'blade', 'data' => 'spa'], JSON_PRETTY_PRINT).PHP_EOL);
+    file_put_contents($airside.'/package.json', json_encode([
+        'name'            => '@phpvms/airside',
+        'scripts'         => [],
+        'dependencies'    => ['@phpvms/passkeys' => 'workspace:*'],
+        'devDependencies' => [],
+    ], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES).PHP_EOL);
+
+    $coreFiles = [
+        'resources/js/packages/passkeys/src/index.ts'           => "export const passkey = true;\n",
+        'resources/views/components/render-hook.blade.php'      => '{{ $slot }}'.PHP_EOL,
+        'vendor/tallstackui/tallstackui/css/v4.css'             => "@layer theme;\n",
+        'vendor/tallstackui/tallstackui/src/View/Component.php' => "<?php\n",
+    ];
+
+    foreach ($coreFiles as $relative => $contents) {
+        $path = $phpvms.'/'.$relative;
+        is_dir(dirname($path)) || mkdir(dirname($path), 0777, true);
+        file_put_contents($path, $contents);
+    }
+
+    return ['root' => $root, 'phpvms' => $phpvms, 'airside' => $airside];
+}
+
 function assertConfiguredIdentity(string $root): void
 {
     $manifest = jsonFile($root.'/manifest.json');
@@ -248,6 +322,170 @@ test('unattended configuration uses one identity throughout the generated copy',
         assertConfiguredIdentity($root);
     } finally {
         removeDirectory($root);
+    }
+});
+
+test('generator stubs remain available after configuration', function (): void {
+    ['root' => $root] = configuredCopy();
+
+    try {
+        $stubs = [
+            'admin-panel-provider',
+            'event-listener',
+            'filter-listener',
+            'policy',
+            'render-listener',
+            'settings',
+        ];
+
+        foreach ($stubs as $stub) {
+            $contents = file_get_contents($root.'/stubs/'.$stub.'.stub');
+
+            assertTrue(is_string($contents), 'Generator stub is missing: '.$stub);
+            assertContainsText('{{ namespace }}', $contents, 'Generator stub lost its namespace placeholder: '.$stub);
+            assertContainsText('{{ class }}', $contents, 'Generator stub lost its class placeholder: '.$stub);
+        }
+
+        foreach (['event-listener', 'filter-listener', 'policy', 'render-listener'] as $stub) {
+            $contents = file_get_contents($root.'/stubs/'.$stub.'.stub');
+
+            assertTrue(is_string($contents), 'Targeted generator stub is missing: '.$stub);
+            assertContainsText('{{ target }}', $contents, 'Generator stub lost its target placeholder: '.$stub);
+        }
+    } finally {
+        removeDirectory($root);
+    }
+});
+
+test('derived themes support inherited replacement and additive options', function (): void {
+    $fixture = airsideFixture();
+
+    try {
+        foreach (['inherited', 'replacement', 'additive'] as $mode) {
+            $root = temporaryDirectory();
+            copyProject($root);
+
+            try {
+                $result = runProcess([
+                    PHP_BINARY,
+                    'configure.php',
+                    '--registry-id=acme/dispatch-'.$mode,
+                    '--name=Dispatch '.ucfirst($mode),
+                    '--type=theme',
+                    '--theme-mode=derived',
+                    '--theme-options='.$mode,
+                    '--airside='.$fixture['airside'],
+                    '--override=resources/views/partials/head.blade.php',
+                    '--no-interaction',
+                ], $root);
+
+                assertSameValue(0, $result['exit'], 'Derived theme configuration failed: '.$result['stderr']);
+                $manifest = jsonFile($root.'/manifest.json');
+                $theme = jsonFile($root.'/theme.json');
+                $provider = file_get_contents($root.'/app/Providers/Dispatch'.ucfirst($mode).'ThemeServiceProvider.php');
+                assertSameValue('theme', $manifest['type'] ?? null, 'Derived manifest type differs.');
+                assertSameValue('airside', $theme['extends'] ?? null, 'Derived theme does not extend Airside.');
+                assertTrue(is_string($provider), 'Derived theme provider is missing.');
+                assertTrue(is_file($root.'/resources/views/partials/head.blade.php'), 'Selected override is missing.');
+                assertTrue(!is_file($root.'/resources/views/home.blade.php'), 'Unselected override was copied.');
+                assertTrue(!is_dir($root.'/database'), 'Module database files remain in the theme.');
+                assertTrue(is_file($root.'/.agents/skills/phpvms-theme-development/SKILL.md'), 'Bundled theme skill was removed.');
+                assertTrue(is_file($root.'/stubs/settings.stub'), 'Generator stubs were removed.');
+
+                if ($mode === 'inherited') {
+                    assertTrue(!str_contains($provider, 'ThemeOptions'), 'Inherited theme unexpectedly owns option fields.');
+                } elseif ($mode === 'replacement') {
+                    assertContainsText('registerThemeOptions', $provider, 'Replacement option method is missing.');
+                } else {
+                    assertContainsText('extendThemeOptions', $provider, 'Additive option method is missing.');
+                }
+            } finally {
+                removeDirectory($root);
+            }
+        }
+    } finally {
+        removeDirectory($fixture['root']);
+    }
+});
+
+test('standalone themes localize Airside assets and preserve the source', function (): void {
+    $fixture = airsideFixture();
+    $before = snapshot($fixture['airside']);
+    $root = temporaryDirectory();
+    copyProject($root);
+
+    try {
+        $result = runProcess([
+            PHP_BINARY,
+            'configure.php',
+            '--registry-id=acme/dispatch-sky',
+            '--name=Dispatch Sky',
+            '--type=theme',
+            '--theme-mode=standalone',
+            '--airside='.$fixture['airside'],
+            '--phpvms-root='.$fixture['phpvms'],
+            '--no-interaction',
+        ], $root);
+
+        assertSameValue(0, $result['exit'], 'Standalone theme configuration failed: '.$result['stderr']);
+        $manifest = jsonFile($root.'/manifest.json');
+        $composer = jsonFile($root.'/composer.json');
+        $package = jsonFile($root.'/package.json');
+        $theme = jsonFile($root.'/theme.json');
+        $provider = file_get_contents($root.'/app/Providers/DispatchSkyThemeServiceProvider.php');
+        assertSameValue('acme/dispatch-sky', $manifest['registry_id'] ?? null, 'Standalone manifest registry ID differs.');
+        assertSameValue('acme/dispatch-sky', $composer['name'] ?? null, 'Standalone Composer name differs.');
+        assertTrue(array_key_exists('extends', $theme) && $theme['extends'] === null, 'Standalone theme still extends Airside.');
+        assertTrue(is_string($provider), 'Standalone provider is missing.');
+        assertContainsText("Blade::directive('dispatchSkyVite'", $provider, 'Standalone Vite directive differs.');
+        assertContainsText('from "../lib/passkeys"', (string) file_get_contents($root.'/resources/js/islands/passkeys.ts'), 'Passkeys import was not localized.');
+        assertTrue(is_file($root.'/resources/vendor/tallstackui/css/v4.css'), 'TallStackUI CSS was not localized.');
+        assertTrue(is_file($root.'/resources/vendor/render-hook.blade.php'), 'Render hook view was not localized.');
+        assertTrue(!array_key_exists('@phpvms/passkeys', $package['dependencies'] ?? []), 'Workspace passkeys dependency remains.');
+        assertSameValue('^0.4.1', $package['dependencies']['@laravel/passkeys'] ?? null, 'Published passkeys dependency is missing.');
+        assertSameValue('^21.0.0', $package['devDependencies']['happy-dom'] ?? null, 'Standalone DOM test environment is missing.');
+        assertContainsText('environment: "happy-dom"', (string) file_get_contents($root.'/vitest.config.ts'), 'Standalone Vitest environment differs.');
+        assertSameValue($before, snapshot($fixture['airside']), 'Standalone configuration changed the Airside source.');
+        assertTrue(is_file($root.'/.agents/skills/phpvms-theme-development/SKILL.md'), 'Bundled theme skill was removed.');
+
+        $zip = $root.'/build/theme.zip';
+        $build = runProcess([PHP_BINARY, 'scripts/build-release.php', $zip], $root);
+        assertSameValue(0, $build['exit'], 'Standalone theme release build failed: '.$build['stderr']);
+        $archive = new ZipArchive();
+        assertSameValue(true, $archive->open($zip), 'Unable to open standalone theme ZIP.');
+        assertTrue($archive->locateName('theme.json') !== false, 'Standalone theme ZIP lacks theme.json.');
+        assertTrue($archive->locateName('resources/vendor/tallstackui/css/v4.css') !== false, 'Standalone theme ZIP lacks localized assets.');
+        assertTrue($archive->locateName('stubs/settings.stub') === false, 'Standalone theme ZIP contains generator stubs.');
+        $archive->close();
+    } finally {
+        removeDirectory($root);
+        removeDirectory($fixture['root']);
+    }
+});
+
+test('theme validation fails without partial writes', function (): void {
+    $fixture = airsideFixture();
+    $root = temporaryDirectory();
+    copyProject($root);
+    $before = snapshot($root);
+
+    try {
+        $result = runProcess([
+            PHP_BINARY,
+            'configure.php',
+            '--registry-id=acme/bad-theme',
+            '--name=Bad Theme',
+            '--type=theme',
+            '--airside='.$fixture['airside'],
+            '--override=../../.env',
+            '--no-interaction',
+        ], $root);
+
+        assertSameValue(1, $result['exit'], 'Unsafe theme override was accepted.');
+        assertSameValue($before, snapshot($root), 'Failed theme configuration changed project files.');
+    } finally {
+        removeDirectory($root);
+        removeDirectory($fixture['root']);
     }
 });
 
@@ -432,8 +670,8 @@ test('release ZIP excludes development-only files', function (): void {
         }
 
         $archive->close();
-        $forbiddenPrefixes = ['.agents/skills/', '.git/', '.github/', '.vscode/', 'build/', 'scripts/', 'src/', 'tests/', 'vendor/'];
-        $forbiddenFiles = ['.gitignore', 'configure.php', '.env.local', 'auth.json', 'secrets/signing.key', 'secrets/certificate.pem', 'secrets/certificate.p12', 'secrets/certificate.pfx'];
+        $forbiddenPrefixes = ['.agents/skills/', '.git/', '.github/', '.vscode/', 'build/', 'scripts/', 'src/', 'stubs/', 'tests/', 'vendor/'];
+        $forbiddenFiles = ['.gitignore', 'configure.php', 'vitest.config.ts', '.env.local', 'auth.json', 'secrets/signing.key', 'secrets/certificate.pem', 'secrets/certificate.p12', 'secrets/certificate.pfx'];
 
         foreach ($forbiddenFiles as $forbiddenFile) {
             assertTrue(!in_array($forbiddenFile, $entries, true), sprintf('Release ZIP contains development or credential file [%s].', $forbiddenFile));
@@ -447,6 +685,16 @@ test('release ZIP excludes development-only files', function (): void {
     } finally {
         removeDirectory($root);
         removeDirectory($zipRoot);
+    }
+});
+
+test('GitHub source archives retain the standalone configurator and skills', function (): void {
+    $attributes = file_get_contents(__DIR__.'/../.gitattributes');
+
+    assertTrue(is_string($attributes), '.gitattributes cannot be read.');
+
+    foreach (['/.agents/skills export-ignore', '/configure.php export-ignore', '/src export-ignore'] as $excluded) {
+        assertTrue(!str_contains($attributes, $excluded), sprintf('Source archives exclude required path rule [%s].', $excluded));
     }
 });
 
