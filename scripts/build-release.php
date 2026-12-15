@@ -38,6 +38,7 @@ $excludedPrefixes = [
     'node_modules/',
     'scripts/',
     'src/',
+    'stubs/',
     'tests/',
     'vendor/',
 ];
@@ -50,6 +51,7 @@ $excludedFiles = [
     'auth.json',
     'phpunit.xml',
     'phpunit.xml.dist',
+    'vitest.config.ts',
 ];
 $files = [];
 $iterator = new RecursiveIteratorIterator(
