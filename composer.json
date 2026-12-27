@@ -1,6 +1,6 @@
 {
     "name": "phpvms/addon-kit",
-    "description": "A working phpVMS 8 addon reference and starting point.",
+    "description": "A working phpvms 8 addon reference and starting point.",
     "type": "phpvms-module",
     "license": "MIT",
     "require": {

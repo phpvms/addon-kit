@@ -15,7 +15,7 @@ php configure.php --registry-id=author/package --name="Display Name" --descripti
 
 ## New addon outside the kit
 
-1. Run `php artisan list --raw` on the target phpVMS installation and check for `addon:make`.
+1. Run `php artisan list --raw` on the target phpvms installation and check for `addon:make`.
 2. If help shows the PR 2490 contract, pass the mandatory registry ID first and display name second: `php artisan addon:make acme/dispatch "Acme Dispatch"`. Otherwise use the installed signature, not a command line from another revision.
 3. If absent, create `manifest.json`, `composer.json`, and one provider manually. Use the app or root PSR-4 layout in `create.md`.
 4. Confirm the manifest provider matches the Composer namespace before adding hooks, listeners, settings, policies, migrations, or UI.

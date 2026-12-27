@@ -34,7 +34,7 @@ rg -n 'class .* extends GateHook' app/Hooks/Gates --glob '*.php'
 rg -n 'GatePlacingBid' app modules --glob '*.php' --glob '*.blade.php'
 ```
 
-`GatePlacingBid` carries the user, flight, optional aircraft, and tour flag at `app/Hooks/Gates/GatePlacingBid.php:19`. `PlaceBid` authorizes it before core bid checks at `app/Features/Bids/Actions/PlaceBid.php:59`. Its typed `GateListener::check()` returns allow or deny; the first denial wins. Policies live under the mapped `Policies/` directory and register through `Gate::policy`; gate listeners live under mapped `Hooks/` and use `#[AddonListener]`. There is no gate-hook generator at the verified revision.
+`GatePlacingBid` carries the user, flight, optional aircraft, and tour flag at `app/Hooks/Gates/GatePlacingBid.php`. `PlaceBid` authorizes it before core bid checks at `app/Features/Bids/Actions/PlaceBid.php`. Its typed `GateListener::check()` returns allow or deny; the first denial wins. Policies live under the mapped `Policies/` directory and register through `Gate::policy`; gate listeners live under mapped `Hooks/` and use `#[AddonListener]`. There is no gate-hook generator at the verified revision.
 
 5. For an enabled existing addon, inspect `registry_id`, `path`, `autoload_path`, and the first Composer PSR-4 mapping before adding either kind:
 
@@ -46,7 +46,7 @@ jq -r '.autoload["psr-4"] | to_entries[0] | [.key, .value] | @tsv' "$addon_path/
 rg -n 'extends GateListener' "$autoload_path/Hooks" --glob '*.php'
 ```
 
-The boot cache contains enabled addons only at `app/Features/Addons/Support/BootCache.php:32`; its `autoload_path` handles both app and root layouts.
+The boot cache contains enabled addons only at `app/Features/Addons/Support/BootCache.php`; its `autoload_path` handles both app and root layouts.
 
 6. For settings and a model policy, run only the applicable commands:
 
@@ -56,9 +56,9 @@ php artisan addon:make-policy acme/dispatch UserPolicy 'App\Models\User'
 ```
 
 7. For `addon:make`, pass the mandatory registry ID first and double-quote the display name. For every other generator, pass only the registry ID as the addon identifier, followed by the unchanged feature arguments. Single-quote PHP class names so the shell preserves backslashes.
-8. A dedicated panel uses the manifest alias as its default ID and `admin/{key}` path at `app/Contracts/Addons/AddonServiceProvider.php:480`, and the shared settings page uses the panel ID to find the addon at `app/Filament/Pages/AddonSettings.php:152`. Preserve an existing alias even when it differs from the registry ID or directory slug.
+8. A dedicated panel uses the manifest alias as its default ID and `admin/{key}` path at `app/Contracts/Addons/AddonServiceProvider.php`, and the shared settings page uses the panel ID to find the addon at `app/Filament/Pages/AddonSettings.php`. Preserve an existing alias even when it differs from the registry ID or directory slug.
 9. For an existing addon, do not run `addon:make`. Read its exact `registry_id` from the manifest and pass that value to `addon:setup-filament`, `addon:make-settings`, and `addon:make-policy`. Preserve its manifest, alias, namespace, first PSR-4 mapping, providers, panel ownership, and directory conventions.
-10. The checked registry-ID `addon:setup-filament` writes to the parsed source root and namespace and adds its provider to the manifest at `app/Console/Commands/ModuleSetupFilament.php:19`. It generated `Modules\AcmeDispatch\Providers\Filament\AdminPanelProvider` for the example. Older installations can contain a generator that assumes a global namespace and app layout; inspect the generated file and manifest entry before keeping them.
+10. The checked registry-ID `addon:setup-filament` writes to the parsed source root and namespace and adds its provider to the manifest at `app/Console/Commands/ModuleSetupFilament.php`. It generated `Modules\AcmeDispatch\Providers\Filament\AdminPanelProvider` for the example. Older installations can contain a generator that assumes a global namespace and app layout; inspect the generated file and manifest entry before keeping them.
 11. The settings generator does not register its class. Return `\Modules\SkillDemo\Settings\GeneralSettings::class` from the addon provider's `registerSettings()` method. Policies are discovered after the cache is rebuilt. A generated policy imports its selected model as `Target`; that local alias is a convention, not a requirement for manual policies.
 12. If a command is absent or incompatible, add the provider, settings class, policy, or gate listener manually below the existing mapped source root. Add the exact Filament provider to `manifest.json`; keep Composer package metadata consistent when editing it manually.
 13. Run `php artisan addons:cache` and restart long-running workers after registration changes.

@@ -15,7 +15,7 @@ php configure.php --registry-id=author/package --name="Display Name" --descripti
 
 ## Detect support
 
-1. Run `php artisan list --raw | grep '^addon:'` in the target phpVMS installation.
+1. Run `php artisan list --raw | grep '^addon:'` in the target phpvms installation.
 2. Run `php artisan help <command>` for every command you plan to use.
 3. Use the installed signature. The registry-ID contract below was verified at revision `2c05bd50121d2c68b34f8ade09333113a9375629`.
 4. Pass a registry ID in `vendor/addon` form. Double-quote a display name that contains spaces. Put PHP class names in single quotes so the shell preserves each backslash.
@@ -42,7 +42,7 @@ php artisan addon:make-settings acme/dispatch GeneralSettings
 php artisan addon:make-policy acme/dispatch UserPolicy 'App\Models\User'
 ```
 
-The hook target must extend `RenderHook`, the filter target must extend `FilterHook`, and the policy target must extend the Laravel model base. The listener event only needs to be an existing class. Generated hooks, listeners, and policies import the selected class as `Target` and use that local name in the method type or `#[PolicyFor]`. `Target` is a generated-code convention, not a required alias; manual code can import the concrete class name or use a fully qualified name. The checked signatures are defined at `app/Console/Commands/AddonMake.php:19`, `app/Console/Commands/AddonMakeHook.php:13`, and the adjacent generator command classes. The current target imports are in `resources/stubs/addons/render-listener.stub:9`, `resources/stubs/addons/filter-listener.stub:9`, `resources/stubs/addons/event-listener.stub:8`, and `resources/stubs/addons/policy.stub:8`.
+The hook target must extend `RenderHook`, the filter target must extend `FilterHook`, and the policy target must extend the Laravel model base. The listener event only needs to be an existing class. Generated hooks, listeners, and policies import the selected class as `Target` and use that local name in the method type or `#[PolicyFor]`. `Target` is a generated-code convention, not a required alias; manual code can import the concrete class name or use a fully qualified name. The checked signatures are defined at `app/Console/Commands/AddonMake.php`, `app/Console/Commands/AddonMakeHook.php`, and the adjacent generator command classes. The current target imports are in `resources/stubs/addons/render-listener.stub:9`, `resources/stubs/addons/filter-listener.stub:9`, `resources/stubs/addons/event-listener.stub:8`, and `resources/stubs/addons/policy.stub:8`.
 
 ## Existing addon
 
@@ -53,13 +53,13 @@ The hook target must extend `RenderHook`, the filter target must extend `FilterH
 5. Keep generated output only when it uses the existing namespace and mapped source directory.
 6. If a command is missing, rejects the existing layout, or targets the wrong path, create the class manually under the mapped `Hooks`, `Listeners`, `Settings`, `Policies`, or `Providers/Filament` directory.
 
-The checked registry-ID generator resolves the existing addon by exact registry ID at `app/Console/Commands/AddonGeneratorCommand.php:25` and writes below the parsed PSR-4 source root at `app/Console/Commands/AddonGeneratorCommand.php:95`. This supports both `app/` and root layouts.
+The checked registry-ID generator resolves the existing addon by exact registry ID at `app/Console/Commands/AddonGeneratorCommand.php` and writes below the parsed PSR-4 source root at `app/Console/Commands/AddonGeneratorCommand.php`. This supports both `app/` and root layouts.
 
 ## Registration checks
 
 1. Hook, filter, listener, and policy classes carry discovery attributes and are found after `php artisan addons:cache`.
 2. `addon:setup-filament` adds the generated provider to `manifest.json`. Confirm the exact class before rebuilding the cache.
-3. A dedicated Filament panel defaults its key to the manifest alias at `app/Contracts/Addons/AddonServiceProvider.php:480`. The shared settings page resolves the addon from that panel ID at `app/Filament/Pages/AddonSettings.php:152`.
+3. A dedicated Filament panel defaults its key to the manifest alias at `app/Contracts/Addons/AddonServiceProvider.php`. The shared settings page resolves the addon from that panel ID at `app/Filament/Pages/AddonSettings.php`.
 4. `addon:make-settings` creates the class but does not register it. Add it to the addon provider:
 
 ```php
@@ -71,4 +71,4 @@ public function registerSettings(): array
 
 5. Rebuild the cache and restart long-running workers after changing generated or registered classes.
 
-The settings command prints the manual registration step at `app/Console/Commands/AddonMakeSettings.php:28`. Discovery scans hooks, listeners, and policies at `app/Contracts/Addons/AddonServiceProvider.php:1062`.
+The settings command prints the manual registration step at `app/Console/Commands/AddonMakeSettings.php`. Discovery scans hooks, listeners, and policies at `app/Contracts/Addons/AddonServiceProvider.php`.

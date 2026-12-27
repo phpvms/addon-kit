@@ -28,22 +28,22 @@ php -l app/Settings/HelloWorldSettings.php
 php -l app/Hooks/HelloWorldPirepDetail.php
 ```
 
-Validate `manifest.json` against the URL in its `$schema` field. On a phpVMS checkout, a discovery run also validates it with the cached schema and skips invalid manifests; see `app/Features/Addons/Services/AddonDiscoveryService.php:470`.
+Validate `manifest.json` against the URL in its `$schema` field. On a phpvms checkout, a discovery run also validates it with the cached schema and skips invalid manifests; see `app/Features/Addons/Services/AddonDiscoveryService.php`.
 
 ## Safe manual install
 
-Use a disposable phpVMS instance for the first load test.
+Use a disposable phpvms instance for the first load test.
 
 1. Extract the archive to `storage/app/addons/<directory>`.
 2. Run `php artisan addons:cache` to discover it and rebuild the boot cache.
-3. Enable the addon in the phpVMS addon manager. A normal newly discovered addon starts disabled.
+3. Enable the addon in the phpvms addon manager. A normal newly discovered addon starts disabled.
 4. Run `php artisan addons:cache` again.
 5. Start a new PHP process. Confirm that `app()->providerIsLoaded(Example\HelloWorld\Providers\HelloWorldServiceProvider::class)` returns `true`.
 6. Resolve `Example\HelloWorld\Settings\HelloWorldSettings` from the container.
 7. Open a PIREP detail page and confirm the example hook output appears.
 8. Run `php artisan addons:relink` when the addon ships public assets.
 
-Discovery inserts normal dropped-in addons disabled and writes only enabled addons to the boot cache. See `app/Features/Addons/Services/AddonDiscoveryService.php:25` and `app/Features/Addons/Models/AddonManifest.php:75`.
+Discovery inserts normal dropped-in addons disabled and writes only enabled addons to the boot cache. See `app/Features/Addons/Services/AddonDiscoveryService.php` and `app/Features/Addons/Models/AddonManifest.php`.
 
 ## Troubleshooting
 

@@ -17,7 +17,7 @@ final class LogExampleRecordCreated
             return;
         }
 
-        Log::info('phpVMS Addon Kit example record created.', [
+        Log::info('phpvms Addon Kit example record created.', [
             'record_id' => $event->record->getKey(),
             'user_id'   => $event->record->user_id,
         ]);

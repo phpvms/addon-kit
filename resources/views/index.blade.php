@@ -1,10 +1,10 @@
 @extends('app')
 
-@section('title', 'phpVMS Addon Kit examples')
+@section('title', 'phpvms Addon Kit examples')
 
 @section('content')
     <main>
-        <h1>phpVMS Addon Kit examples</h1>
+        <h1>phpvms Addon Kit examples</h1>
         <p>This page exercises add-on routes, views, models, policies, and events.</p>
 
         <form method="POST" action="{{ route('addon-kit.examples.store') }}">

@@ -1,0 +1,4 @@
+interface:
+  display_name: "phpvms addon upgrade"
+  short_description: "Upgrade a phpvms 7 addon to phpvms 8"
+  default_prompt: "Use $phpvms-addon-upgrade to upgrade this phpvms 7 addon to phpvms 8 and test it."

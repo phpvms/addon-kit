@@ -1,15 +1,15 @@
 ---
 name: phpvms-api-integration
-description: Build or extend APIs in phpVMS 8-compatible addons. Use for addon API routes, controllers, authentication, scopes, policies, listeners, response contracts, tests, or API troubleshooting.
+description: Build or extend APIs in phpvms 8-compatible addons. Use for addon API routes, controllers, authentication, scopes, policies, listeners, response contracts, tests, or API troubleshooting.
 ---
 
-# Integrate a phpVMS 8 addon API
+# Integrate a phpvms 8 addon API
 
 Before any other prompt or scaffolding, reuse an explicit answer already given in the current work. If there is no answer, ask exactly:
 
 > Are you creating a new addon or extending an existing one?
 
-Carry that answer into every phpVMS skill used for this work. Do not ask it again after the user has answered.
+Carry that answer into every phpvms skill used for this work. Do not ask it again after the user has answered.
 
 Before choosing a path, classify the workspace:
 

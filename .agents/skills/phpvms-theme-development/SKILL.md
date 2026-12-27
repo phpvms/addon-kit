@@ -1,15 +1,15 @@
 ---
 name: phpvms-theme-development
-description: Develop or extend phpVMS 8-compatible pilot themes. Use for theme manifests, Blade views, components, options, page sections, browser assets, packaging, or theme troubleshooting.
+description: Develop or extend phpvms 8-compatible pilot themes. Use for theme manifests, Blade views, components, options, page sections, browser assets, packaging, or theme troubleshooting.
 ---
 
-# Develop a phpVMS 8 theme
+# Develop a phpvms 8 theme
 
 Before any other prompt or scaffolding, reuse an explicit answer already given in the current work. If there is no answer, ask exactly:
 
 > Are you creating a new addon or extending an existing one?
 
-Carry that answer into every phpVMS skill used for this work. Do not ask it again after the user has answered.
+Carry that answer into every phpvms skill used for this work. Do not ask it again after the user has answered.
 
 Before choosing a path, classify the workspace:
 

@@ -1,6 +1,6 @@
 {
   "name": "example/phpvms-hello-world",
-  "description": "Minimal phpVMS 8 addon example.",
+  "description": "Minimal phpvms 8 addon example.",
   "type": "phpvms-module",
   "license": "MIT",
   "autoload": {
