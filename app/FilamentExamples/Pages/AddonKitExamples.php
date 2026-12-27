@@ -15,20 +15,20 @@ final class AddonKitExamples extends Page
 {
     protected static string|BackedEnum|null $navigationIcon = Phosphor::FlaskLight;
 
-    protected static ?string $navigationLabel = 'phpVMS Addon Kit examples';
+    protected static ?string $navigationLabel = 'phpvms Addon Kit examples';
 
     protected string $view = 'addon-kit::filament.pages.addon-kit-examples';
 
     #[Override]
     public function getHeading(): string
     {
-        return 'phpVMS Addon Kit examples';
+        return 'phpvms Addon Kit examples';
     }
 
     #[Override]
     public function getSubheading(): ?string
     {
-        return 'A deliberately opt-in Filament page for phpVMS Addon Kit reference code.';
+        return 'A deliberately opt-in Filament page for phpvms Addon Kit reference code.';
     }
 
     public function recordCount(): int

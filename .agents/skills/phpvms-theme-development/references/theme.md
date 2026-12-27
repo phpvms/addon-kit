@@ -7,7 +7,7 @@
 5. When adding a core hook listener, first check whether `addon:make-hook` is listed, then read its help. Otherwise create a typed `#[AddonListener]` manually under the existing hook directory.
 6. Build browser assets in the theme repository and ship distributable files under `public/`. Run `php artisan addons:relink` after enabling or changing public assets.
 7. Package the contents so `manifest.json`, `composer.json`, `theme.json`, the mapped source directory, views, and built assets are at the archive root.
-8. On a disposable phpVMS instance, enable the theme addon, rebuild the addon cache, select the theme, render a representative page, and load one built asset.
+8. On a disposable phpvms instance, enable the theme addon, rebuild the addon cache, select the theme, render a representative page, and load one built asset.
 
 The bundled Airside theme provides current metadata examples at `modules/phpvms-airside-theme/manifest.json` and `modules/phpvms-airside-theme/theme.json`. Theme-only provider declarations are gated by manifest type at `app/Contracts/Addons/AddonServiceProvider.php`. Public asset links are built by `app/Features/Addons/Support/AddonAssetLinker.php`.
 

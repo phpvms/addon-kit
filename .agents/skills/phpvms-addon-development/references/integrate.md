@@ -31,7 +31,7 @@ The example's `HelloWorldSettings` uses the current API. The base class stores s
 
 ## Hooks
 
-Discover targets in the exact phpVMS checkout before choosing one:
+Discover targets in the exact phpvms checkout before choosing one:
 
 ```sh
 rg -n 'class .* extends (FilterHook|GateHook|RenderHook)' app/Hooks/Filters app/Hooks/Gates app/Hooks/Slots --glob '*.php'

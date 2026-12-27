@@ -15,7 +15,7 @@ php configure.php --registry-id=author/package --name="Display Name" --descripti
 
 ## Detect support
 
-1. Run `php artisan list --raw | grep '^addon:'` in the target phpVMS installation.
+1. Run `php artisan list --raw | grep '^addon:'` in the target phpvms installation.
 2. Run `php artisan help <command>` for every command you plan to use.
 3. Use the installed signature. The registry-ID contract below was verified at revision `2c05bd50121d2c68b34f8ade09333113a9375629`.
 4. Pass a registry ID in `vendor/addon` form. Double-quote a display name that contains spaces. Put PHP class names in single quotes so the shell preserves each backslash.

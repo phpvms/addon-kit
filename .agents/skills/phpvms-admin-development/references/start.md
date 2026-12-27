@@ -17,7 +17,7 @@ php configure.php --registry-id=author/package --name="Display Name" --descripti
 
 1. Check `php artisan list --raw` for `addon:make` and read its help if present.
 2. Use it only for a new addon and only with the displayed signature. Under the PR 2490 contract, run `php artisan addon:make acme/dispatch "Acme Dispatch"`. If absent, manually create a manifest, Composer PSR-4 mapping, and provider before adding admin classes.
-3. Decide whether the addon contributes to the main phpVMS admin panel or owns a separate panel.
+3. Decide whether the addon contributes to the main phpvms admin panel or owns a separate panel.
 4. Check `addon:setup-filament` and its help only when creating a dedicated panel. Inspect every generated namespace, path, and provider entry before keeping it.
 
 ## Existing addon

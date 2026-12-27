@@ -26,7 +26,7 @@ final class AddonKitFilamentServiceProvider extends AddonServiceProvider
     public function registerAdminFilamentPanel(Panel $panel): Panel
     {
         return $panel
-            ->brandName('phpVMS Addon Kit')
+            ->brandName('phpvms Addon Kit')
             ->pages([AddonKitExamples::class]);
     }
 

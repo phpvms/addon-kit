@@ -315,7 +315,7 @@ final class ConsoleApplication
     private function usage(): void
     {
         fwrite(STDOUT, <<<'TEXT'
-Configure this phpVMS addon kit.
+Configure this phpvms addon kit.
 
 Usage:
   php configure.php [options] <author/package> "Display Name"
@@ -327,7 +327,7 @@ Options:
   --type <type>            module (default) or theme
   --theme-mode <mode>      derived (default) or standalone
   --airside <path>         Local Airside theme source used for theme scaffolding
-  --phpvms-root <path>     phpVMS root used to localize standalone theme assets
+  --phpvms-root <path>     phpvms root used to localize standalone theme assets
   --theme-options <mode>   inherited, replacement, or additive
   --override <path>        Airside view copied into a derived theme; repeatable
   --no-interaction         Require all input on the command line

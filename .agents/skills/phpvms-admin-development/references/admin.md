@@ -4,7 +4,7 @@
 
 1. Put resources, pages, or widgets below the addon's mapped source directory in `Filament/Resources`, `Filament/Pages`, or `Filament/Widgets`.
 2. Do not override `registerAdminFilamentPanel()` when these components belong in the main panel.
-3. Follow adjacent phpVMS Filament classes for navigation, forms, tables, authorization, and tests.
+3. Follow adjacent phpvms Filament classes for navigation, forms, tables, authorization, and tests.
 
 Core adds enabled addons without their own panel to the main panel and discovers those three directories at `app/Providers/Filament/AdminPanelProvider.php`.
 

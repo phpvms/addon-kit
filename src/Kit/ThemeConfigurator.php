@@ -111,13 +111,13 @@ final class ThemeConfigurator
             'registry_id'    => $target->registryId,
             'version'        => '0.1.0',
             'type'           => 'theme',
-            'description'    => $description ?? $target->displayName.' phpVMS theme.',
+            'description'    => $description ?? $target->displayName.' phpvms theme.',
             'providers'      => [$provider],
         ]);
         $this->writeJson($path.'/composer.json', [
             'name'        => $target->registryId,
             'type'        => 'phpvms-module',
-            'description' => $description ?? $target->displayName.' phpVMS theme.',
+            'description' => $description ?? $target->displayName.' phpvms theme.',
             'license'     => 'MIT',
             'require'     => ['php' => '^8.4.1'],
             'autoload'    => ['psr-4' => [$target->namespace.'\\' => 'app/']],
@@ -262,7 +262,7 @@ TS.PHP_EOL);
         $this->writeJson($path.'/composer.json', [
             'name'        => $target->registryId,
             'type'        => 'phpvms-module',
-            'description' => $description ?? $target->displayName.' phpVMS theme.',
+            'description' => $description ?? $target->displayName.' phpvms theme.',
             'license'     => 'MIT',
             'require'     => ['composer/installers' => '~1.0'],
             'autoload'    => ['psr-4' => [$target->namespace.'\\' => 'app']],
@@ -277,7 +277,7 @@ TS.PHP_EOL);
         $manifest['type'] = 'theme';
         $manifest['bundled'] = false;
         $manifest['providers'] = [$target->namespace.'\\Providers\\'.$class];
-        $manifest['description'] = $description ?? $target->displayName.' phpVMS theme.';
+        $manifest['description'] = $description ?? $target->displayName.' phpvms theme.';
         $this->writeJson($path.'/manifest.json', $manifest);
     }
 
@@ -414,7 +414,7 @@ PHP, $target->namespace, $class, $method).PHP_EOL;
     private function phpvmsRoot(string $airside, ?string $root): string
     {
         $candidate = $root !== null ? $root : dirname(dirname($airside));
-        $candidate = $this->sourceRoot($candidate, 'phpVMS source');
+        $candidate = $this->sourceRoot($candidate, 'phpvms source');
         $required = [
             'resources/js/packages/passkeys/src/index.ts',
             'resources/views/components/render-hook.blade.php',
@@ -424,7 +424,7 @@ PHP, $target->namespace, $class, $method).PHP_EOL;
 
         foreach ($required as $relative) {
             if (!file_exists($candidate.'/'.$relative)) {
-                throw new RuntimeException(sprintf('phpVMS source is missing [%s]; pass --phpvms-root explicitly.', $relative));
+                throw new RuntimeException(sprintf('phpvms source is missing [%s]; pass --phpvms-root explicitly.', $relative));
             }
         }
 

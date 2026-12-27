@@ -1,4 +1,4 @@
 interface:
-  display_name: "phpVMS API integration"
-  short_description: "Build secure phpVMS 8 addon APIs"
-  default_prompt: "Use $phpvms-api-integration to create or extend a phpVMS 8-compatible addon API."
+  display_name: "phpvms API integration"
+  short_description: "Build secure phpvms 8 addon APIs"
+  default_prompt: "Use $phpvms-api-integration to create or extend a phpvms 8-compatible addon API."

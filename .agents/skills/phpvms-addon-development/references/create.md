@@ -9,7 +9,7 @@ In a fresh Addon Kit checkout, run `php configure.php --registry-id=author/packa
 3. Keep `manifest.json` and `composer.json` at the addon root.
 4. Keep `registry_id` stable in `author/addon` form. Treat it as persistent identity, not a display label.
 5. Keep an existing `alias` stable. Do not change it merely to match the registry ID accepted by the new command contract. Existing aliases can differ from the directory slug and registry ID.
-6. Set `bundled: true` only for an addon shipped as part of phpVMS itself. A normal dropped-in addon is discovered disabled.
+6. Set `bundled: true` only for an addon shipped as part of phpvms itself. A normal dropped-in addon is discovered disabled.
 
 The current parser looks for `manifest.json` first and then legacy `module.json`. It requires a manifest and `composer.json`. It takes the namespace and class directory from the first Composer PSR-4 mapping. See `app/Features/Addons/Support/ManifestParser.php` and `app/Features/Addons/Support/ManifestParser.php` in the checked core revision.
 

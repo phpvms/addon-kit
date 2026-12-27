@@ -6,7 +6,7 @@
   "registry_id": "example/hello-world",
   "version": "1.0.0",
   "type": "module",
-  "description": "Minimal phpVMS 8 addon example.",
+  "description": "Minimal phpvms 8 addon example.",
   "providers": [
     "Example\\HelloWorld\\Providers\\HelloWorldServiceProvider"
   ]

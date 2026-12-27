@@ -1,15 +1,15 @@
 ---
 name: phpvms-addon-development
-description: Develop, package, validate, or troubleshoot phpVMS 8-compatible addons. Use for manifests, PSR-4 layout, providers, hooks, listeners, settings, policies, installation, or release archives.
+description: Develop, package, validate, or troubleshoot phpvms 8-compatible addons. Use for manifests, PSR-4 layout, providers, hooks, listeners, settings, policies, installation, or release archives.
 ---
 
-# Develop a phpVMS 8 addon
+# Develop a phpvms 8 addon
 
 Before any other prompt or scaffolding, reuse an explicit answer already given in the current work. If there is no answer, ask exactly:
 
 > Are you creating a new addon or extending an existing one?
 
-Carry that answer into every phpVMS skill used for this work. Do not ask it again after the user has answered.
+Carry that answer into every phpvms skill used for this work. Do not ask it again after the user has answered.
 
 Before choosing a path, classify the workspace:
 

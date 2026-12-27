@@ -1,6 +1,6 @@
-# phpVMS Addon Kit
+# phpvms Addon Kit
 
-A working phpVMS 8 addon and a starting point for a new addon. The stock copy includes small examples for hooks, filters, gates, events, settings, and policies. Filament example code stays out of runtime registration until you choose to use it.
+A working phpvms 8 addon and a starting point for a new addon. The stock copy includes small examples for hooks, filters, gates, events, settings, and policies. Filament example code stays out of runtime registration until you choose to use it.
 
 ## Start a new addon
 
@@ -17,7 +17,7 @@ The registry ID is the exact `author/package` identity. The display name is sepa
 2. Run `composer build` to create a release ZIP under `build/`.
 3. Inspect the ZIP before publishing. It contains the installable addon at the archive root and excludes development files, tests, CI, and bundled AI skills.
 
-## Install in phpVMS
+## Install in phpvms
 
 1. Extract the release ZIP to `storage/app/addons/<addon-directory>`.
 2. Run `php artisan addons:cache`.
@@ -27,4 +27,4 @@ The registry ID is the exact `author/package` identity. The display name is sepa
 
 ## AI-assisted development
 
-Codex can discover the five phpvms skills in `.agents/skills` from a clone. To install them into another project after this repository is hosted, run `npx skills add phpvms/addon-kit`. The skills also work as standalone installs; they do not require the kit to be present. To upgrade a phpVMS 7 addon, use `phpvms-addon-upgrade`.
+Codex can discover the five phpvms skills in `.agents/skills` from a clone. To install them into another project after this repository is hosted, run `npx skills add phpvms/addon-kit`. The skills also work as standalone installs; they do not require the kit to be present. To upgrade a phpvms 7 addon, use `phpvms-addon-upgrade`.

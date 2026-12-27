@@ -27,7 +27,7 @@ final class AddAddonKitNotice extends FilterListener
             new BriefingTimelineItemData(
                 kind: BriefingItemKind::Notice,
                 anchor: $hook->flight->dpt_icao,
-                title: 'phpVMS Addon Kit example notice',
+                title: 'phpvms Addon Kit example notice',
                 detail: 'This item was added by a filter listener.',
                 source: 'phpvms/addon-kit',
             ),

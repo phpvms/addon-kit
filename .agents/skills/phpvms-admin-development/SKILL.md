@@ -1,15 +1,15 @@
 ---
 name: phpvms-admin-development
-description: Develop or extend phpVMS 8-compatible addon administration with Filament. Use for main-panel resources, pages, widgets, dedicated addon panels, settings, policies, navigation, or admin troubleshooting.
+description: Develop or extend phpvms 8-compatible addon administration with Filament. Use for main-panel resources, pages, widgets, dedicated addon panels, settings, policies, navigation, or admin troubleshooting.
 ---
 
-# Develop phpVMS 8 addon administration
+# Develop phpvms 8 addon administration
 
 Before any other prompt or scaffolding, reuse an explicit answer already given in the current work. If there is no answer, ask exactly:
 
 > Are you creating a new addon or extending an existing one?
 
-Carry that answer into every phpVMS skill used for this work. Do not ask it again after the user has answered.
+Carry that answer into every phpvms skill used for this work. Do not ask it again after the user has answered.
 
 Before choosing a path, classify the workspace:
 
