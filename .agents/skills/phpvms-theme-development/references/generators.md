@@ -31,7 +31,7 @@ rg -n 'class .* extends (FilterHook|RenderHook)' app/Hooks/Filters app/Hooks/Slo
 rg -n 'FilterPirepDetailTabs|SlotPirepDetail' app modules --glob '*.php' --glob '*.blade.php'
 ```
 
-`FilterPirepDetailTabs` receives the PIREP and current tab list at `app/Hooks/Filters/FilterPirepDetailTabs.php:25`; its listener returns the replacement list. `SlotPirepDetail` receives the PIREP at `app/Hooks/Slots/SlotPirepDetail.php:14`; its listener returns `void` and adds, replaces, or removes fills. Their Airside dispatch sites are `modules/phpvms-airside-theme/resources/views/pireps/show.blade.php:6` and `modules/phpvms-airside-theme/resources/views/pireps/show.blade.php:22`. Verify the constructor, return contract, and page context in the target revision.
+`FilterPirepDetailTabs` receives the PIREP and current tab list at `app/Hooks/Filters/FilterPirepDetailTabs.php`; its listener returns the replacement list. `SlotPirepDetail` receives the PIREP at `app/Hooks/Slots/SlotPirepDetail.php`; its listener returns `void` and adds, replaces, or removes fills. Their Airside dispatch sites are `modules/phpvms-airside-theme/resources/views/pireps/show.blade.php` and `modules/phpvms-airside-theme/resources/views/pireps/show.blade.php`. Verify the constructor, return contract, and page context in the target revision.
 
 5. For an enabled existing addon, obtain its physical `path` and absolute `autoload_path` from `bootstrap/cache/addons.php`, then inspect its first Composer mapping and hook listeners without assuming an app layout:
 
@@ -43,7 +43,7 @@ jq -r '.autoload["psr-4"] | to_entries[0] | [.key, .value] | @tsv' "$addon_path/
 rg -n 'extends (FilterListener|RenderListener)' "$autoload_path/Hooks" --glob '*.php'
 ```
 
-The boot cache contains enabled addons only. The first PSR-4 value determines an `app` or root layout at `app/Features/Addons/Support/ManifestParser.php:273`.
+The boot cache contains enabled addons only. The first PSR-4 value determines an `app` or root layout at `app/Features/Addons/Support/ManifestParser.php`.
 
 6. When the theme needs a render or filter hook, run the applicable command:
 

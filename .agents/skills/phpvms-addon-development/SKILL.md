@@ -26,6 +26,8 @@ Before choosing a path, classify the workspace:
 
 The PR 2490 registry-ID signatures and examples were verified at revision `2c05bd50121d2c68b34f8ade09333113a9375629`. Older installations can differ, so always inspect the target first.
 
+Before you write pages or application code, read [`references/phpvms8.md`](references/phpvms8.md).
+
 Do not copy namespaces, aliases, registry IDs, or provider class names unchanged. Keep one root namespace in the first Composer PSR-4 mapping, and make every declared provider resolvable below it.
 
 When an applicable command is available, prefer it after reading its help. Otherwise use the manual paths in these references.

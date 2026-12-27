@@ -30,7 +30,7 @@ rg -n 'class .* extends (FilterHook|GateHook)' app/Hooks/Filters app/Hooks/Gates
 rg -n 'FilterPirepDetailTabs|GatePlacingBid' app modules --glob '*.php' --glob '*.blade.php'
 ```
 
-`FilterPirepDetailTabs` returns a replacement tab list; invalid results restore the previous value at `app/Features/Hooks/HookDispatcher.php:75`. `GatePlacingBid` receives user, flight, optional aircraft, and tour context; `PlaceBid` authorizes it at `app/Features/Bids/Actions/PlaceBid.php:59`, and the first denial wins. A gate hook is a runtime extension point. A policy maps a model to authorization methods; it does not listen to a gate hook.
+`FilterPirepDetailTabs` returns a replacement tab list; invalid results restore the previous value at `app/Features/Hooks/HookDispatcher.php`. `GatePlacingBid` receives user, flight, optional aircraft, and tour context; `PlaceBid` authorizes it at `app/Features/Bids/Actions/PlaceBid.php`, and the first denial wins. A gate hook is a runtime extension point. A policy maps a model to authorization methods; it does not listen to a gate hook.
 
 For an enabled existing addon, inspect its actual source root rather than assuming `app/`:
 
@@ -42,7 +42,7 @@ jq -r '.autoload["psr-4"] | to_entries[0] | [.key, .value] | @tsv' "$addon_path/
 rg -n 'extends (FilterListener|GateListener)' "$autoload_path/Hooks" --glob '*.php'
 ```
 
-The cache contains enabled addons only at `app/Features/Addons/Support/BootCache.php:32`. The first PSR-4 value determines an app or root layout at `app/Features/Addons/Support/ManifestParser.php:273`.
+The cache contains enabled addons only at `app/Features/Addons/Support/BootCache.php`. The first PSR-4 value determines an app or root layout at `app/Features/Addons/Support/ManifestParser.php`.
 
 4. Generate an event listener, filter hook, or model policy when the API feature needs one. There is no gate-hook generator at the verified revision; create a typed `GateListener` manually under the mapped `Hooks/` directory:
 

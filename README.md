@@ -27,4 +27,4 @@ The registry ID is the exact `author/package` identity. The display name is sepa
 
 ## AI-assisted development
 
-Codex can discover the four phpVMS skills in `.agents/skills` from a clone. To install them into another project after this repository is hosted, run `npx skills add phpvms/addon-kit`. The skills also work as standalone installs; they do not require the kit to be present.
+Codex can discover the five phpvms skills in `.agents/skills` from a clone. To install them into another project after this repository is hosted, run `npx skills add phpvms/addon-kit`. The skills also work as standalone installs; they do not require the kit to be present. To upgrade a phpVMS 7 addon, use `phpvms-addon-upgrade`.
