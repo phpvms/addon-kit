@@ -17,6 +17,11 @@ The registry ID is the exact `author/package` identity. The display name is sepa
 2. Run `composer build` to create a release ZIP under `build/`.
 3. Inspect the ZIP before publishing. It contains the installable addon at the archive root and excludes development files, tests, CI, and bundled AI skills.
 
+## Publish a release
+
+1. Set `version` in `manifest.json`, then commit and push.
+2. Push a matching tag, such as `git tag v1.1.0 && git push origin v1.1.0`. The release workflow tests the addon, builds the ZIP, and attaches it to a GitHub release.
+
 ## Install in phpvms
 
 1. Extract the release ZIP to `storage/app/addons/<addon-directory>`.
